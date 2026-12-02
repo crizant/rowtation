@@ -129,7 +129,7 @@ export function DataGrid(props: {
     });
     return <View testID={cell.matched ? "search-highlight" : "grid-custom-cell"}
       onLongPress={() => props.onCellMenu(cell.row, cell.column, 16, 120)}
-      style={{ height: dense() ? 30 : 40, width: columnWidth() - 24 }}
+      style={{ height: dense() ? 30 : 40 }}
       class={"justify-center rounded" + (cell.matched ? " bg-primary/15" : "")}>
       <If when={occurrence()} else={<Text class="text-[13px] text-foreground line-clamp-1">{cell.text}</Text>}>
         {split => <Text class="text-[13px] text-foreground line-clamp-1">{split().before}<Text
@@ -146,7 +146,7 @@ export function DataGrid(props: {
     columns={props.columns.map((column) => ({ key: String(column.id), sortable: true, title: column.name || "(unnamed)", width: columnWidth() }))}
     data={tableData()} dataStart={rows().offset} rowCount={props.metadata.rowCount}
     rowHeight={dense() ? 34 : 44} headerHeight={dense() ? 36 : 44} fontSize={13} rowHeader cellSelectable columnSelectable rowSelectable={false}
-    movableColumns={false} resizableColumns={false} selectOnModifierPress={false} stripe={false} selection={selection()}
+    movableColumns={false} resizableColumns selectOnModifierPress={false} stripe={false} selection={selection()}
     onVisibleRowsChange={e => { visibleRows = e.range; load(); }}
     onVisibleColumnsChange={e => { visibleColumns = e.range; load(); }} onSelectionChange={e => select(e.selection)}
     renderHeaderCell={cell => <View class="flex-1 flex-row items-center gap-2 px-3">
