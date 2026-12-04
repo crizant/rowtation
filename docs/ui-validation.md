@@ -2,7 +2,7 @@
 
 ## Checks and web release
 
-Use NSH 0.5.1 and the toolchain in [README](../README.md). Run NSH commands
+Use NSH 0.8.1 and the toolchain in [README](../README.md). Run NSH commands
 serially: tests, the development server and packaging share generated runtime
 paths. Set `ROWTATION_BROWSER` to a Chromium executable when discovery fails.
 
@@ -35,7 +35,7 @@ CI runs this smoke after packaging; it does not publish the site.
   disposal and grid recycling. Search lifecycle tests count real bridge calls;
   responsiveness tests require an event-loop yield rather than a timing threshold.
 - `scripts/test-browser.sh` runs shared tests with browser input and Rust/WASM.
-  It excludes `*.headless.test.ts[x]`: NSH 0.4's web host rejects the iOS idiom
+  It excludes `*.headless.test.ts[x]`: NSH's web host rejects the iOS idiom
   used by the separate long-press test. This does not add a native delivery target.
 - `scripts/test-browser-files.sh` covers File/FileList/DragEvent workflows with
   synthetic data, including delayed reads and failed-import preservation. It

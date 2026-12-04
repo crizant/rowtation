@@ -8,8 +8,8 @@ license = "Apache-2.0"
 [workspace]
 
 [dependencies]
-nsh-core = "0.5.1"
-nsh-base = "0.5.1"
+nsh-core = "0.8.1"
+nsh-base = "0.8.1"
 csv = "1.4.0"
 hashbrown = { version = "0.17.1", default-features = false }
 rustc-hash = "2.1.3"

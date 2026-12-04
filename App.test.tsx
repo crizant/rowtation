@@ -547,7 +547,10 @@ test("scope popup owns Escape Enter and arrow keys before Find", async () => {
   await app.press("Paste from clipboard"); await app.press("Review import"); await app.press("Import document");
   await app.press("Find"); await app.paste("find-input", { text: "needle" });
   await app.waitFor("1 of 3 matches");
-  await app.press("id:search-scope");
+  // Keyboard-opened Select restores focus to its trigger on Escape. A pointer
+  // opening instead restores the focus that preceded the pointer press.
+  await app.keyboard.press("tab");
+  await app.keyboard.press("arrowdown");
   expect(app.shows("text:name · Column 1")).toBe(true);
   await app.keyboard.press("escape");
   expect(app.shows("id:find-input")).toBe(true);

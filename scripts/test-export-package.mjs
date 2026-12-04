@@ -16,7 +16,7 @@ if (!args.build || !args.browser) throw new Error('Usage: node scripts/test-expo
 const root = resolve(args.build);
 const browser = args.browser ?? '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.json': 'application/json' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const server = createServer(async (req, res) => {
   try {
     const path = resolve(root, '.' + new URL(req.url, 'http://local').pathname.replace(/\/$/, '/index.html'));
